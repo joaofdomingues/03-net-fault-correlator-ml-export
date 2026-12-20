@@ -1,0 +1,13 @@
+name: Fault Correlator CI
+on: [push, pull_request]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and analysis tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build cppcheck
+      - name: Static analysis
+        run: cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --std=c++17 -I include src tests
+      - name: Build and test
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build && ctest --test-dir build --output-on-failure

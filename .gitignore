@@ -1,0 +1,9 @@
+build/
+build-asan/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+*.so
+*.out
